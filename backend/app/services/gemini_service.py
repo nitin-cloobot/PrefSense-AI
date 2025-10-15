@@ -23,6 +23,9 @@ class GeminiService:
         Args:
             api_key: The Gemini API key
         """
+        if not api_key or api_key.strip() == "":
+            raise ValueError("Gemini API key is required")
+        
         self.api_key = api_key
         genai.configure(api_key=api_key)
         self.model = genai.GenerativeModel(GEMINI_MODEL)
@@ -50,17 +53,44 @@ class GeminiService:
         # Get the last N messages for context
         context_messages = messages[-MAX_CONTEXT_MESSAGES:] if len(messages) > MAX_CONTEXT_MESSAGES else messages
         
+        # Check if we have messages
+        if not context_messages:
+            raise Exception("No messages found in chat")
+        
         # Convert messages to Gemini format
         gemini_messages = self._convert_messages_to_gemini_format(context_messages)
         
-        # Generate response
-        chat = self.model.start_chat(history=gemini_messages[:-1])
-        response = chat.send_message(
-            content=gemini_messages[-1]["parts"][0]["text"],
-            system_instruction=system_prompt
-        )
+        # Debug: Print the messages being sent (remove in production)
+        # print(f"Gemini messages: {gemini_messages}")
+        # print(f"System prompt: {system_prompt}")
         
-        return response.text
+        # Generate response
+        try:
+            # Create a new model instance
+            model_with_system = genai.GenerativeModel(GEMINI_MODEL)
+            
+            # If we have only one message, use generate_content with system prompt
+            if len(gemini_messages) == 1:
+                # Include system prompt in the content
+                full_content = f"{system_prompt}\n\nUser: {gemini_messages[0]['parts'][0]['text']}"
+                response = model_with_system.generate_content(full_content)
+            else:
+                # For multiple messages, include system prompt in the first message
+                modified_messages = gemini_messages.copy()
+                if modified_messages and modified_messages[0]["role"] == "user":
+                    modified_messages[0]["parts"][0]["text"] = f"{system_prompt}\n\nUser: {modified_messages[0]['parts'][0]['text']}"
+                
+                chat = model_with_system.start_chat(history=modified_messages[:-1])
+                response = chat.send_message(
+                    content=modified_messages[-1]["parts"][0]["text"]
+                )
+            
+            return response.text
+        except Exception as e:
+            # Log the error for debugging
+            print(f"Gemini API error: {str(e)}")
+            print(f"Error type: {type(e)}")
+            raise Exception(f"Failed to generate AI response: {str(e)}")
         
     def _build_system_prompt(self, user: User) -> str:
         """

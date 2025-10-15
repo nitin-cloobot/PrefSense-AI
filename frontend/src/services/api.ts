@@ -2,11 +2,11 @@
  * Base API client for PrefSense AI
  */
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios';
-import { ErrorResponse } from '@types/api';
+import { ErrorResponse } from '../types/api';
 
 // Create axios instance
 const api: AxiosInstance = axios.create({
-  baseURL: '/api/v1',
+  baseURL: import.meta.env.VITE_API_URL || '/api/v1',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -45,6 +45,18 @@ export const get = async <T>(url: string, config?: AxiosRequestConfig): Promise<
 
 // Generic POST request
 export const post = async <T>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> => {
+  // Handle URLSearchParams for OAuth2PasswordRequestForm
+  if (data instanceof URLSearchParams) {
+    const response = await api.post<T>(url, data, {
+      ...config,
+      headers: {
+        ...config?.headers,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+    });
+    return response.data;
+  }
+  
   const response = await api.post<T>(url, data, config);
   return response.data;
 };

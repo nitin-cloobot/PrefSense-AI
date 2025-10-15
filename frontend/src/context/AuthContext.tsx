@@ -8,9 +8,9 @@ import {
   User, 
   LoginCredentials, 
   SignupCredentials 
-} from '@types/auth';
-import { post, put } from '@services/api';
-import { TokenResponse, ApiKeyRequest } from '@types/api';
+} from '../types/auth';
+import { get, post, put } from '../services/api';
+import { TokenResponse, ApiKeyRequest } from '../types/api';
 
 // Create context with default values
 const AuthContext = createContext<AuthContextType>({
@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // Get user data from API
   const getUserData = async (userId: number): Promise<User> => {
     try {
-      return await post<User>(`/users/${userId}`);
+      return await get<User>(`/users/${userId}`);
     } catch (err) {
       throw new Error('Failed to fetch user data');
     }
@@ -72,11 +72,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       setError(null);
       
-      // Get token from API
-      const tokenData = await post<TokenResponse>('/auth/token', {
-        username: credentials.email,
-        password: credentials.password,
-      });
+      // Get token from API (using form data for OAuth2PasswordRequestForm)
+      const formData = new URLSearchParams();
+      formData.append('username', credentials.email);
+      formData.append('password', credentials.password);
+      
+      const tokenData = await post<TokenResponse>('/auth/token', formData);
       
       // Store token
       localStorage.setItem('token', tokenData.access_token);
@@ -90,8 +91,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(userData);
       setIsAuthenticated(true);
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Login failed. Please check your credentials.');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Login failed. Please check your credentials.';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -121,8 +123,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         password: credentials.password,
       });
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Registration failed. Please try again.');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Registration failed. Please try again.';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -149,8 +152,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       const updatedUser = await put<User>(`/users/${user.id}`, userData);
       setUser(updatedUser);
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to update user data');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to update user data';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -173,8 +177,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // Update user data
       setUser(prev => prev ? { ...prev, gemini_api_key: apiKey } : null);
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to set API key');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to set API key';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -204,5 +209,3 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
 // Custom hook to use auth context
 export const useAuth = () => useContext(AuthContext);
-
-export default AuthContext;

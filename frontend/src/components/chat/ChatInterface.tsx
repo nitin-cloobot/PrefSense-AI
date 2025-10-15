@@ -20,12 +20,12 @@ const ChatInterface = () => {
     sending
   } = useChat();
   
-  // Fetch chat data when chatId changes
+  // Fetch chat data when chatId changes (single source of fetch to avoid duplicate with ChatPage)
   useEffect(() => {
     if (chatId) {
       getChat(parseInt(chatId, 10));
     }
-  }, [chatId, getChat]);
+  }, [chatId]);
   
   // Handle message submission
   const handleSendMessage = async (message: string) => {

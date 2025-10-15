@@ -21,7 +21,7 @@ API_PREFIX = "/api"
 API_V1_STR = "/v1"
 
 # Security settings
-SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-for-development-only")
+SECRET_KEY = os.getenv("SECRET_KEY", "my-secret-key-for-development")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))  # 24 hours
 ALGORITHM = "HS256"
 
@@ -36,8 +36,12 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5-pro")
 # CORS settings
 CORS_ORIGINS = [
     "http://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:8000",
     "http://localhost:5173",
     "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
+    "http://127.0.0.1:8000",
     "http://127.0.0.1:5173",
 ]
 

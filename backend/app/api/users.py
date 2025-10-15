@@ -46,7 +46,7 @@ async def get_user(
     return {
         "id": current_user.id,
         "email": current_user.email,
-        "gemini_api_key": current_user.gemini_api_key is not None,
+        "gemini_api_key": current_user.gemini_api_key,
         "pref_summary": current_user.pref_summary
     }
 
@@ -81,7 +81,7 @@ async def update_user(
     return {
         "id": current_user.id,
         "email": current_user.email,
-        "gemini_api_key": current_user.gemini_api_key is not None,
+        "gemini_api_key": current_user.gemini_api_key,
         "pref_summary": current_user.pref_summary
     }
 

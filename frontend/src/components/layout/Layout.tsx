@@ -4,7 +4,7 @@
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import Sidebar from './Sidebar';
-import styles from '@styles/components/Layout.css';
+import '@styles/components/Layout.css';
 
 const Layout = () => {
   return (

@@ -7,6 +7,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import APP_NAME, APP_VERSION, API_PREFIX, API_V1_STR, CORS_ORIGINS
 from app.database import Base, engine
 
+# Ensure models are imported before creating tables so metadata is populated
+from app.models import user as _user_model  # noqa: F401
+from app.models import chat as _chat_model  # noqa: F401
+from app.models import message as _message_model  # noqa: F401
+
 # Create database tables
 Base.metadata.create_all(bind=engine)
 

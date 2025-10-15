@@ -1,10 +1,9 @@
 /**
  * Chat context provider for PrefSense AI
  */
-import { createContext, useContext, useState, ReactNode } from 'react';
-import { ChatContextType, Chat, Message } from '@types/chat';
-import { get, post, put, del } from '@services/api';
-import { ApiResponse } from '@types/api';
+import { createContext, useContext, useState, ReactNode, useCallback } from 'react';
+import { ChatContextType, Chat, Message } from '../types/chat';
+import { get, post, put, del } from '../services/api';
 
 // Create context with default values
 const ChatContext = createContext<ChatContextType>({
@@ -32,36 +31,38 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const [error, setError] = useState<string | null>(null);
 
   // Get all chats
-  const getChats = async () => {
+  const getChats = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
       
-      const response = await get<ApiResponse<Chat[]>>('/chats');
-      setChats(response.data);
+      const response = await get<Chat[]>('/chats');
+      setChats(response);
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to fetch chats');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to fetch chats';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // Get a specific chat with messages
-  const getChat = async (chatId: number) => {
+  const getChat = useCallback(async (chatId: number) => {
     try {
       setLoading(true);
       setError(null);
       
-      const response = await get<ApiResponse<Chat>>(`/chats/${chatId}`);
-      setCurrentChat(response.data);
+      const response = await get<Chat>(`/chats/${chatId}`);
+      setCurrentChat(response);
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to fetch chat');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to fetch chat';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // Create a new chat
   const createChat = async (title?: string): Promise<Chat> => {
@@ -70,16 +71,17 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       
       const defaultTitle = 'New Chat';
-      const response = await post<ApiResponse<Chat>>('/chats', { title: title || defaultTitle });
+      const response = await post<Chat>('/chats', { title: title || defaultTitle });
       
       // Update chats list
-      setChats(prev => [...prev, response.data]);
-      setCurrentChat(response.data);
+      setChats(prev => [...prev, response]);
+      setCurrentChat(response);
       
-      return response.data;
+      return response;
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to create chat');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to create chat';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -91,7 +93,7 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       setError(null);
       
-      await put<ApiResponse<Chat>>(`/chats/${chatId}`, { title });
+      await put<Chat>(`/chats/${chatId}`, { title });
       
       // Update chats list
       setChats(prev => prev.map(chat => 
@@ -103,8 +105,9 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
         setCurrentChat(prev => prev ? { ...prev, title } : null);
       }
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to update chat title');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to update chat title';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -116,7 +119,7 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       setError(null);
       
-      await del<ApiResponse<void>>(`/chats/${chatId}`);
+      await del<void>(`/chats/${chatId}`);
       
       // Update chats list
       setChats(prev => prev.filter(chat => chat.id !== chatId));
@@ -126,8 +129,9 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
         setCurrentChat(null);
       }
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to delete chat');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to delete chat';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -144,14 +148,14 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
       }
       
       // Send user message
-      const userMessageResponse = await post<ApiResponse<Message>>('/messages', {
+      const userMessageResponse = await post<Message>('/messages', {
         chat_id: currentChat.id,
         content,
         role: 'user',
       });
       
       // Update current chat with new user message
-      const userMessage = userMessageResponse.data;
+      const userMessage = userMessageResponse;
       setCurrentChat(prev => {
         if (!prev) return null;
         
@@ -160,10 +164,10 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
       });
       
       // Get AI response
-      const aiMessageResponse = await post<ApiResponse<Message>>(`/chats/${currentChat.id}/generate`);
+      const aiMessageResponse = await post<Message>(`/chats/${currentChat.id}/generate`);
       
       // Update current chat with AI response
-      const aiMessage = aiMessageResponse.data;
+      const aiMessage = aiMessageResponse;
       setCurrentChat(prev => {
         if (!prev) return null;
         
@@ -171,8 +175,9 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
         return { ...prev, messages: updatedMessages };
       });
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to send message');
-      throw err;
+      const errorMessage = err.response?.data?.detail || 'Failed to send message';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setSending(false);
     }
@@ -210,5 +215,3 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
 
 // Custom hook to use chat context
 export const useChat = () => useContext(ChatContext);
-
-export default ChatContext;

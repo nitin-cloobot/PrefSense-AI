@@ -5,6 +5,7 @@ from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+from pydantic import BaseModel
 
 from app.database import get_db
 from app.models.user import User
@@ -44,17 +45,20 @@ async def login_for_access_token(
     return {"access_token": access_token, "token_type": "bearer"}
 
 
+class UserRegistration(BaseModel):
+    email: str
+    password: str
+
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 async def register_user(
-    email: str,
-    password: str,
+    user_data: UserRegistration,
     db: Session = Depends(get_db)
 ):
     """
     Register a new user.
     """
     # Check if user exists
-    db_user = db.query(User).filter(User.email == email).first()
+    db_user = db.query(User).filter(User.email == user_data.email).first()
     if db_user:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -62,8 +66,8 @@ async def register_user(
         )
     
     # Create new user
-    hashed_password = get_password_hash(password)
-    new_user = User(email=email, password_hash=hashed_password)
+    hashed_password = get_password_hash(user_data.password)
+    new_user = User(email=user_data.email, password_hash=hashed_password)
     
     db.add(new_user)
     db.commit()

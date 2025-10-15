@@ -2,7 +2,7 @@
  * Message list component for displaying chat messages
  */
 import { useRef, useEffect } from 'react';
-import { Message } from '@types/chat';
+import { Message } from '../../types/chat';
 import MessageBubble from './MessageBubble';
 import '@styles/components/MessageList.css';
 import LoadingSpinner from '@components/common/LoadingSpinner';

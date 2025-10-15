@@ -205,7 +205,13 @@ async def generate_ai_response(
         )
     
     # Initialize Gemini service
-    gemini_service = GeminiService(current_user.gemini_api_key)
+    try:
+        gemini_service = GeminiService(current_user.gemini_api_key)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid API key: {str(e)}"
+        )
     
     try:
         # Generate response

@@ -9,16 +9,14 @@ import '@styles/components/ChatPage.css';
 
 const ChatPage = () => {
   const { chatId } = useParams<{ chatId: string }>();
-  const { getChat, clearCurrentChat } = useChat();
+  const { clearCurrentChat } = useChat();
   
-  // Fetch chat data when chatId changes
+  // Clear current chat when chatId is missing
   useEffect(() => {
-    if (chatId) {
-      getChat(parseInt(chatId, 10));
-    } else {
+    if (!chatId) {
       clearCurrentChat();
     }
-  }, [chatId, getChat, clearCurrentChat]);
+  }, [chatId, clearCurrentChat]);
   
   return (
     <div className="chat-page">

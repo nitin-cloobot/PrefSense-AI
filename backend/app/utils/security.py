@@ -96,7 +96,11 @@ def get_current_user(
     
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        user_id: Union[int, None] = payload.get("sub")
+        user_id_claim = payload.get("sub")
+        try:
+            user_id: Union[int, None] = int(user_id_claim) if user_id_claim is not None else None
+        except (TypeError, ValueError):
+            user_id = None
         
         if user_id is None:
             raise credentials_exception

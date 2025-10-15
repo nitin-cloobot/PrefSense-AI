@@ -9,7 +9,7 @@ import Modal from '@components/common/Modal';
 import '@styles/components/SettingsPage.css';
 
 const SettingsPage = () => {
-  const { user, setApiKey, updateUser, loading, error, clearError } = useAuth();
+  const { user, setApiKey, loading, error, clearError } = useAuth();
   const [apiKey, setApiKeyValue] = useState('');
   const [showApiKeyModal, setShowApiKeyModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,6 +18,8 @@ const SettingsPage = () => {
   useEffect(() => {
     if (user?.gemini_api_key) {
       setApiKeyValue(user.gemini_api_key);
+    } else {
+      setApiKeyValue('');
     }
   }, [user]);
   
@@ -37,20 +39,6 @@ const SettingsPage = () => {
     }
   };
   
-  // Handle user data update
-  const handleUserUpdate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    clearError();
-    
-    try {
-      setIsSubmitting(true);
-      await updateUser({ email: user?.email || '' });
-    } catch (err) {
-      console.error('Failed to update user:', err);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
   
   return (
     <div className="settings-page">

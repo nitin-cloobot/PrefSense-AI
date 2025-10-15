@@ -1,7 +1,7 @@
 /**
  * Authentication guard component for protected routes
  */
-import { ReactNode, useEffect } from 'react';
+import { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@context/AuthContext';
 
@@ -24,7 +24,7 @@ const AuthGuard = ({ children }: AuthGuardProps) => {
   }
 
   // If authenticated but no API key, redirect to settings
-  if (isAuthenticated && user && !user.gemini_api_key && location.pathname !== '/settings') {
+  if (isAuthenticated && user && (!user.gemini_api_key || user.gemini_api_key.trim() === '') && location.pathname !== '/settings') {
     return <Navigate to="/settings" state={{ from: location }} replace />;
   }
 

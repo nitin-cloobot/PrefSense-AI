@@ -2,7 +2,7 @@
  * Message bubble component for displaying individual messages
  */
 import ReactMarkdown from 'react-markdown';
-import { Message } from '@types/chat';
+import { Message } from '../../types/chat';
 import '@styles/components/MessageBubble.css';
 
 interface MessageBubbleProps {
