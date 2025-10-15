@@ -1,0 +1,150 @@
+/* Global styles for PrefSense AI */
+
+/* CSS Variables based on Material Design 3 dark mode */
+:root {
+  /* Color palette */
+  --color-1: #0D0D0D; /* Base background, layer 0 */
+  --color-2: #1A1A1A; /* Panel backgrounds, overlapping elements */
+  --color-3: #262626; /* Default button states, clickable elements */
+  --color-4: #333333; /* Hover states for interactive elements */
+  --color-5: #404040; /* Active/pressed states */
+  --color-6: #4D4D4D; /* Highest surface elevation (rare use) */
+  --color-7: #FFFFFF; /* Primary text, important buttons */
+  
+  /* Accent colors */
+  --accent-magenta: #C82FFF; /* Accent color for checkboxes, toggles, highlights */
+  --accent-blue: #00AAFF; /* Secondary accent color */
+  --placeholder: #A8A8A8; /* Borders, hint text, secondary information */
+  
+  /* Typography */
+  --font-family: 'Montserrat', sans-serif;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Reset styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-1);
+  color: var(--color-7);
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500; /* Medium */
+  margin-bottom: var(--spacing-md);
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 600; /* Semi-bold */
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+}
+
+/* Links */
+a {
+  color: var(--accent-magenta);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Focus styles for accessibility */
+:focus {
+  outline: 2px solid var(--accent-magenta);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-4);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-5);
+}
+
+/* Utility classes */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

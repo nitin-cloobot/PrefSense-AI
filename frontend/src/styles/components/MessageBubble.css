@@ -1,0 +1,135 @@
+/* Message bubble styles */
+
+.message-container {
+  display: flex;
+  margin-bottom: var(--spacing-sm);
+}
+
+.message-container-user {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.message-user {
+  background-color: var(--color-3);
+  color: var(--color-7);
+  border-top-right-radius: 4px;
+}
+
+.message-assistant {
+  background-color: var(--color-2);
+  color: var(--color-7);
+  border-top-left-radius: 4px;
+}
+
+.message-content {
+  word-break: break-word;
+}
+
+.message-timestamp {
+  font-size: var(--font-size-tiny);
+  color: var(--placeholder);
+  margin-top: var(--spacing-xs);
+  text-align: right;
+}
+
+/* Markdown content styles */
+.markdown-content {
+  line-height: 1.6;
+}
+
+.markdown-content p {
+  margin-bottom: var(--spacing-sm);
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin-bottom: var(--spacing-sm);
+  padding-left: var(--spacing-lg);
+}
+
+.markdown-content li {
+  margin-bottom: var(--spacing-xs);
+}
+
+.markdown-content code {
+  background-color: var(--color-1);
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.markdown-content pre {
+  background-color: var(--color-1);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin-bottom: var(--spacing-sm);
+}
+
+.markdown-content pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid var(--accent-magenta);
+  padding-left: var(--spacing-md);
+  margin-left: 0;
+  margin-right: 0;
+  color: var(--placeholder);
+}
+
+.markdown-content a {
+  color: var(--accent-magenta);
+  text-decoration: none;
+}
+
+.markdown-content a:hover {
+  text-decoration: underline;
+}
+
+.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: var(--spacing-md);
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid var(--border-light);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  text-align: left;
+}
+
+.markdown-content th {
+  background-color: var(--color-3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .message-bubble {
+    max-width: 90%;
+  }
+}

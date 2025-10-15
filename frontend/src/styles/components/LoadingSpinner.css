@@ -1,0 +1,52 @@
+/* Loading spinner styles */
+
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-ring {
+  border-radius: 50%;
+  border: 2px solid transparent;
+  animation: spinner-animation 1s linear infinite;
+}
+
+/* Spinner sizes */
+.spinner-small .spinner-ring {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.spinner-medium .spinner-ring {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+}
+
+.spinner-large .spinner-ring {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+}
+
+/* Spinner colors */
+.spinner-primary .spinner-ring {
+  border-top-color: var(--accent-magenta);
+  border-left-color: var(--accent-magenta);
+}
+
+.spinner-light .spinner-ring {
+  border-top-color: var(--color-7);
+  border-left-color: var(--color-7);
+}
+
+@keyframes spinner-animation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

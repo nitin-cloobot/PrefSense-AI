@@ -1,0 +1,40 @@
+/* Color theme for PrefSense AI */
+
+/* Material Design 3 dark mode color palette */
+:root {
+  /* Surface colors */
+  --surface-1: #0D0D0D; /* Base background, layer 0 */
+  --surface-2: #1A1A1A; /* Panel backgrounds, overlapping elements */
+  --surface-3: #262626; /* Default button states, clickable elements */
+  --surface-4: #333333; /* Hover states for interactive elements */
+  --surface-5: #404040; /* Active/pressed states */
+  --surface-6: #4D4D4D; /* Highest surface elevation (rare use) */
+  
+  /* Text colors */
+  --text-primary: #FFFFFF; /* Primary text */
+  --text-secondary: #A8A8A8; /* Secondary text, hint text */
+  --text-disabled: #666666; /* Disabled text */
+  
+  /* Accent colors */
+  --accent-primary: #C82FFF; /* Magenta accent */
+  --accent-secondary: #00AAFF; /* Blue accent */
+  
+  /* Gradient */
+  --gradient-x: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  
+  /* Status colors */
+  --status-success: #4CAF50; /* Success states */
+  --status-warning: #FFC107; /* Warning states */
+  --status-error: #F44336; /* Error states */
+  --status-info: #2196F3; /* Info states */
+  
+  /* Border colors */
+  --border-default: #A8A8A8; /* Default borders */
+  --border-light: #333333; /* Light borders */
+  --border-focus: #C82FFF; /* Focus borders */
+  
+  /* Overlay colors */
+  --overlay-light: rgba(0, 0, 0, 0.3); /* Light overlay */
+  --overlay-medium: rgba(0, 0, 0, 0.5); /* Medium overlay */
+  --overlay-dark: rgba(0, 0, 0, 0.7); /* Dark overlay */
+}

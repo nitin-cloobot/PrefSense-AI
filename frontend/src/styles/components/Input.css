@@ -1,0 +1,61 @@
+/* Input styles following Material Design 3 */
+
+.input-container {
+  margin-bottom: var(--spacing-md);
+}
+
+.input-container-full-width {
+  width: 100%;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-7);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-small);
+}
+
+.input {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--color-7);
+  transition: border-color var(--transition-fast);
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-magenta);
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+.input-error {
+  border-color: var(--status-error);
+}
+
+.input-error:focus {
+  border-color: var(--status-error);
+}
+
+.input-error-message {
+  color: var(--status-error);
+  font-size: var(--font-size-small);
+  margin-top: var(--spacing-xs);
+}
+
+.input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.input-full-width {
+  width: 100%;
+}

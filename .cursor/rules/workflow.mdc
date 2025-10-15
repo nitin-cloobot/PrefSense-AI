@@ -1,0 +1,356 @@
+---
+description: PrefSense AI Development Workflow and Documentation Guide
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# PrefSense AI Development Workflow Guide
+
+## Project Overview
+
+PrefSense AI is a locally-runnable, web-based AI chat application that provides personalized and stateful conversational experiences. The core differentiator is its ability to learn and inject user preferences into every subsequent interaction.
+
+## Documentation Structure
+
+The project includes comprehensive documentation in the `/Docs` folder that must be referenced for all development work:
+
+### Core Documentation Files
+
+1. **`PRD.md`** - Product Requirements Document
+   - **Purpose:** Defines project goals, features, and technical requirements
+   - **Usage:** Reference for all feature development and architecture decisions
+   - **Key Sections:** Technology stack, data model, core features, non-functional requirements
+
+2. **`Implementation.md`** - Development Implementation Plan
+   - **Purpose:** Detailed roadmap for building the application
+   - **Usage:** Follow the 4-stage implementation plan for systematic development
+   - **Key Sections:** Feature analysis, tech stack, implementation stages, resource links
+
+3. **`project_structure.md`** - Project Organization Guide
+   - **Purpose:** Defines file structure, naming conventions, and module organization
+   - **Usage:** Follow the established patterns when creating new files or components
+   - **Key Sections:** Folder structure, naming conventions, build configuration
+
+4. **`UI_UX_doc.md`** - Design System and User Experience Guide
+   - **Purpose:** Defines the visual design system and user interaction patterns
+   - **Usage:** Follow Material Design 3 dark mode guidelines for all UI components
+   - **Key Sections:** Color palette, typography, component guidelines, responsive design
+
+5. **`Bug_Tracking.md`** - Bug Management System
+   - **Purpose:** Defines bug classification, reporting, and resolution processes
+   - **Usage:** Use the bug tracking system for all issue management and quality assurance
+   - **Key Sections:** Bug classification, reporting templates, resolution workflow
+
+## Development Workflow Rules
+
+### 1. Always Reference Documentation
+
+**Before starting any development task:**
+- [ ] Read the relevant sections of `PRD.md` for requirements
+- [ ] Check `Implementation.md` for the current development stage
+- [ ] Follow `project_structure.md` for file organization
+- [ ] Apply `UI_UX_doc.md` guidelines for all UI work
+- [ ] Use `Bug_Tracking.md` for any issue management
+
+### 2. Technology Stack Compliance
+
+**Strict adherence to the defined tech stack:**
+- **Frontend:** React 18+ with TypeScript
+- **Backend:** FastAPI with Python
+- **Database:** SQLite with SQLAlchemy
+- **AI Integration:** Google Gemini API
+- **Authentication:** JWT with bcrypt password hashing
+
+### 3. Design System Compliance
+
+**All UI components must follow the Material Design 3 dark mode system:**
+- **Colors:** Use the defined color palette (Color 1-7, accent colors)
+- **Typography:** Montserrat font family (Regular, Medium, Semi-bold)
+- **Components:** Follow button, input, and card design guidelines
+- **Icons:** Google Material Design Icons (weight 200, fill off)
+- **Responsive:** Desktop, tablet, and mobile layouts
+
+### 4. Code Organization Rules
+
+**Follow the established project structure:**
+- **Backend:** Organize by models, services, API routes, middleware
+- **Frontend:** Organize by components, pages, services, hooks, context
+- **Naming:** Use snake_case for Python, PascalCase for React components
+- **File Placement:** Follow the detailed folder structure in `project_structure.md`
+
+### 5. Development Stage Awareness
+
+**Current development should follow the 4-stage implementation plan:**
+- **Stage 1:** Foundation & Setup (environment, database, basic structure)
+- **Stage 2:** Core Features (authentication, chat, AI integration)
+- **Stage 3:** Advanced Features (preference learning, markdown, responsive)
+- **Stage 4:** Polish & Optimization (testing, performance, deployment)
+
+## File Creation Guidelines
+
+### When Creating New Files
+
+1. **Check `project_structure.md`** for the correct location and naming convention
+2. **Follow the established patterns** for similar files in the project
+3. **Include proper imports and exports** as defined in the structure
+4. **Add appropriate TypeScript types** for frontend files
+5. **Include docstrings and comments** for backend files
+
+### When Modifying Existing Files
+
+1. **Maintain existing code style** and patterns
+2. **Update related files** if the change affects other components
+3. **Follow the bug tracking process** if the change fixes an issue
+4. **Update documentation** if the change affects the API or user interface
+
+## Component Development Rules
+
+### Frontend Components
+
+**For all React components:**
+- [ ] Use TypeScript with proper type definitions
+- [ ] Follow the component structure in `project_structure.md`
+- [ ] Apply styling from `UI_UX_doc.md` (Material Design 3 dark mode)
+- [ ] Include proper error handling and loading states
+- [ ] Make components responsive (desktop, tablet, mobile)
+- [ ] Follow accessibility guidelines (WCAG compliance)
+
+### Backend Services
+
+**For all Python services:**
+- [ ] Use FastAPI with proper type hints
+- [ ] Follow the service structure in `project_structure.md`
+- [ ] Include comprehensive error handling
+- [ ] Add proper logging and monitoring
+- [ ] Follow security best practices (password hashing, JWT)
+- [ ] Include database transaction management
+
+### Database Models
+
+**For all SQLAlchemy models:**
+- [ ] Follow the data model defined in `PRD.md`
+- [ ] Include proper relationships and foreign keys
+- [ ] Add appropriate indexes for performance
+- [ ] Include timestamp fields (created_at, updated_at)
+- [ ] Follow the naming conventions in `project_structure.md`
+
+## Quality Assurance Rules
+
+### Code Quality Standards
+
+1. **Code Reviews:** All code must be reviewed before merging
+2. **Testing:** Include unit tests for new functionality
+3. **Documentation:** Update relevant documentation for changes
+4. **Performance:** Consider performance implications of changes
+5. **Security:** Follow security best practices for all changes
+
+### Bug Management
+
+**When encountering bugs:**
+1. **Classify the bug** using the system in `Bug_Tracking.md`
+2. **Create a proper bug report** following the template
+3. **Assign appropriate severity and priority** levels
+4. **Follow the resolution workflow** defined in the bug tracking system
+5. **Update the bug status** as work progresses
+
+## API Development Rules
+
+### FastAPI Endpoints
+
+**For all API endpoints:**
+- [ ] Use proper HTTP methods and status codes
+- [ ] Include request/response models with Pydantic
+- [ ] Add authentication middleware where required
+- [ ] Include comprehensive error handling
+- [ ] Follow RESTful API design principles
+- [ ] Include API documentation with FastAPI's automatic docs
+
+### Database Operations
+
+**For all database operations:**
+- [ ] Use SQLAlchemy ORM with proper session management
+- [ ] Include transaction handling for data consistency
+- [ ] Add proper error handling and rollback mechanisms
+- [ ] Follow the data model defined in `PRD.md`
+- [ ] Include proper indexing for performance
+
+## Security Requirements
+
+### Authentication & Authorization
+
+**Follow the security requirements from `PRD.md`:**
+- [ ] Use bcrypt for password hashing
+- [ ] Implement JWT token-based authentication
+- [ ] Secure API key storage and management
+- [ ] Include proper session management
+- [ ] Add rate limiting for API endpoints
+
+### Data Protection
+
+**For all data handling:**
+- [ ] Encrypt sensitive data (API keys, user preferences)
+- [ ] Use secure database connections
+- [ ] Implement proper input validation and sanitization
+- [ ] Follow OWASP security guidelines
+- [ ] Include audit logging for sensitive operations
+
+## Performance Requirements
+
+### Response Time Standards
+
+**Follow the performance requirements from `PRD.md`:**
+- [ ] AI responses within 5 seconds
+- [ ] Frontend load time under 2 seconds
+- [ ] Database queries optimized for performance
+- [ ] Implement proper caching where appropriate
+- [ ] Monitor and optimize resource usage
+
+### Scalability Considerations
+
+**For all components:**
+- [ ] Design for horizontal scaling where possible
+- [ ] Use efficient database queries
+- [ ] Implement proper error handling and recovery
+- [ ] Consider memory usage and optimization
+- [ ] Plan for future growth and feature additions
+
+## Testing Requirements
+
+### Test Coverage
+
+**Include comprehensive testing:**
+- [ ] Unit tests for all business logic
+- [ ] Integration tests for API endpoints
+- [ ] End-to-end tests for user workflows
+- [ ] Performance tests for critical paths
+- [ ] Security tests for authentication and authorization
+
+### Test Organization
+
+**Follow the testing structure:**
+- [ ] Organize tests by component and functionality
+- [ ] Use descriptive test names and documentation
+- [ ] Include both positive and negative test cases
+- [ ] Mock external dependencies (Gemini API, database)
+- [ ] Include test data setup and cleanup
+
+## Deployment and Maintenance
+
+### Local Development
+
+**For local development setup:**
+- [ ] Follow the setup instructions in `Implementation.md`
+- [ ] Use the project structure defined in `project_structure.md`
+- [ ] Include proper environment variable management
+- [ ] Set up development database and API keys
+- [ ] Include hot reloading for both frontend and backend
+
+### Production Deployment
+
+**For production deployment:**
+- [ ] Follow the deployment guidelines in `Implementation.md`
+- [ ] Include proper environment configuration
+- [ ] Set up monitoring and logging
+- [ ] Include backup and recovery procedures
+- [ ] Plan for maintenance and updates
+
+## Documentation Maintenance
+
+### Keeping Documentation Current
+
+**When making changes:**
+- [ ] Update relevant documentation files
+- [ ] Ensure all examples and code snippets are current
+- [ ] Update API documentation for endpoint changes
+- [ ] Update UI/UX documentation for design changes
+- [ ] Update implementation plan for completed features
+
+### Documentation Standards
+
+**For all documentation:**
+- [ ] Use clear, concise language
+- [ ] Include code examples where appropriate
+- [ ] Keep formatting consistent across all files
+- [ ] Include cross-references between related sections
+- [ ] Update version information and dates
+
+## Emergency Procedures
+
+### Critical Bug Response
+
+**For critical bugs (system crashes, data loss, security issues):**
+1. **Immediate Response:** Acknowledge and assess impact
+2. **Investigation:** Reproduce and identify root cause
+3. **Resolution:** Implement fix with thorough testing
+4. **Deployment:** Deploy fix with monitoring
+5. **Documentation:** Update bug tracking and conduct post-mortem
+
+### Security Incidents
+
+**For security-related issues:**
+1. **Immediate Response:** Assess and contain the issue
+2. **Investigation:** Determine scope and impact
+3. **Resolution:** Implement security fixes
+4. **Communication:** Notify stakeholders appropriately
+5. **Prevention:** Update security measures and monitoring
+
+## Continuous Improvement
+
+### Regular Reviews
+
+**Schedule regular reviews of:**
+- [ ] Code quality and performance metrics
+- [ ] Bug trends and resolution times
+- [ ] User feedback and feature requests
+- [ ] Security posture and vulnerabilities
+- [ ] Documentation accuracy and completeness
+
+### Process Optimization
+
+**Continuously improve:**
+- [ ] Development workflow efficiency
+- [ ] Testing and quality assurance processes
+- [ ] Documentation and knowledge management
+- [ ] Bug tracking and resolution procedures
+- [ ] Deployment and maintenance processes
+
+---
+
+## Quick Reference Checklist
+
+**Before starting any development task:**
+- [ ] Read relevant sections of `PRD.md`
+- [ ] Check current stage in `Implementation.md`
+- [ ] Follow structure in `project_structure.md`
+- [ ] Apply design guidelines from `UI_UX_doc.md`
+- [ ] Use bug tracking from `Bug_Tracking.md`
+
+**When creating new files:**
+- [ ] Place in correct location per `project_structure.md`
+- [ ] Follow naming conventions
+- [ ] Include proper imports/exports
+- [ ] Add TypeScript types (frontend)
+- [ ] Include docstrings (backend)
+
+**When modifying existing code:**
+- [ ] Maintain existing patterns
+- [ ] Update related files if needed
+- [ ] Follow bug tracking process
+- [ ] Update documentation if required
+- [ ] Test changes thoroughly
+
+**For all UI work:**
+- [ ] Follow Material Design 3 dark mode
+- [ ] Use defined color palette
+- [ ] Apply Montserrat typography
+- [ ] Make responsive (desktop/tablet/mobile)
+- [ ] Include accessibility features
+
+**For all backend work:**
+- [ ] Use FastAPI with type hints
+- [ ] Follow security best practices
+- [ ] Include proper error handling
+- [ ] Add comprehensive logging
+- [ ] Test all endpoints
+
+This workflow guide ensures consistent, high-quality development while maintaining the project's architectural integrity and design standards.

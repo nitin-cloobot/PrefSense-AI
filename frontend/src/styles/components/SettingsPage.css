@@ -1,0 +1,118 @@
+/* Settings page styles */
+
+.settings-page {
+  padding: var(--spacing-lg);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.settings-container h1 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-7);
+}
+
+.settings-error {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  background-color: rgba(244, 67, 54, 0.1);
+  border-left: 3px solid var(--status-error);
+  color: var(--status-error);
+  border-radius: var(--radius-sm);
+}
+
+.settings-section {
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background-color: var(--color-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.settings-section h2 {
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-7);
+}
+
+.settings-section p {
+  color: var(--placeholder);
+  margin-bottom: var(--spacing-lg);
+}
+
+.settings-item {
+  margin-bottom: var(--spacing-lg);
+}
+
+.settings-item:last-child {
+  margin-bottom: 0;
+}
+
+.settings-item label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-7);
+  font-weight: var(--font-weight-medium);
+}
+
+.settings-item-content {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-end;
+}
+
+.settings-item-content .input {
+  flex: 1;
+}
+
+/* Modal styles */
+.modal-form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.modal-form-group label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-7);
+  font-weight: var(--font-weight-medium);
+}
+
+.modal-help-text {
+  margin-top: var(--spacing-sm);
+  color: var(--placeholder);
+  font-size: var(--font-size-small);
+}
+
+.modal-help-text a {
+  color: var(--accent-magenta);
+  text-decoration: none;
+}
+
+.modal-help-text a:hover {
+  text-decoration: underline;
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .settings-page {
+    padding: var(--spacing-md);
+  }
+  
+  .settings-section {
+    padding: var(--spacing-md);
+  }
+  
+  .settings-item-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+}

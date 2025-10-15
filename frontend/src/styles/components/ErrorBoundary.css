@@ -1,0 +1,54 @@
+/* Error boundary styles */
+
+.error-boundary {
+  padding: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+  background-color: var(--color-2);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--status-error);
+}
+
+.error-boundary h2 {
+  color: var(--status-error);
+  margin-top: 0;
+}
+
+.error-boundary p {
+  margin-bottom: var(--spacing-md);
+}
+
+.error-boundary details {
+  margin-bottom: var(--spacing-md);
+}
+
+.error-boundary summary {
+  cursor: pointer;
+  color: var(--placeholder);
+  margin-bottom: var(--spacing-sm);
+}
+
+.error-boundary pre {
+  background-color: var(--color-1);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  color: var(--status-error);
+  font-size: var(--font-size-small);
+  margin-top: var(--spacing-sm);
+}
+
+.error-boundary-button {
+  background-color: var(--color-3);
+  color: var(--color-7);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-small);
+  transition: background-color var(--transition-fast);
+}
+
+.error-boundary-button:hover {
+  background-color: var(--color-4);
+}
